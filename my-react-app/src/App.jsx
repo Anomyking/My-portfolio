@@ -4,7 +4,7 @@ import TxtFlow from "./assets/txtflow";
 import AboutMe from "./assets/aboutMe";
 import Work from "./assets/Work";
 import LoadingScreen from "./assets/loadingScreen";
-import Bento from "./assets/Bento";
+import Bento from "./assets/bento";
 import Faq from "./assets/faq";
 import ContactForm from "./assets/form";
 
