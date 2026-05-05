@@ -20,8 +20,25 @@
   color: #E4B363; /* Gold text to match the image accents */
 }
 .HeroSection .portfolio{
+  font-size: clamp(28px, 5vw, 56px);
   margin-left: 45%;
   align-content: center;
+}
+
+@media (max-width: 768px) {
+  .HeroSection .portfolio {
+    margin-left: 0;
+    text-align: center;
+    width: 100%;
+    font-size: clamp(24px, 8vw, 40px);
+    padding: 20px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .HeroSection .portfolio {
+    font-size: clamp(20px, 9vw, 32px);
+  }
 }
 
 .container0{
@@ -404,4 +421,471 @@
   0% { opacity: 0.7; transform: scale(0.98); }
   50% { opacity: 1; transform: scale(1.02); }
   100% { opacity: 0.7; transform: scale(0.98); }
+}
+
+/* =========================================
+   Bento Grid Section
+   ========================================= */
+.bentoContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 280px;
+  gap: 24px;
+  padding: 80px 5%;
+  background-color: #043927; /* Emerald green background to match theme */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.bentoContainer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border 0.4s ease;
+  cursor: pointer;
+  background-color: rgba(228, 179, 99, 0.05); /* Slight gold tint empty space */
+  border: 1px solid rgba(228, 179, 99, 0.15); /* Subtle gold border */
+}
+
+/* Glassmorphism Hover Effects */
+.bentoContainer img:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(228, 179, 99, 0.25); /* Gold glow on hover */
+  border: 1px solid rgba(228, 179, 99, 0.5);
+  z-index: 10;
+  position: relative;
+}
+
+/* 
+   Bento Grid Dynamic Layout 
+   Creates a 3x3 aesthetically pleasing staggered grid 
+*/
+.bentoContainer img:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2; /* Large hero cell */
+}
+
+.bentoContainer img:nth-child(2) {
+  grid-column: span 1;
+  grid-row: span 1; /* Standard cell */
+}
+
+.bentoContainer img:nth-child(3) {
+  grid-column: span 1;
+  grid-row: span 1; /* Standard cell */
+}
+
+.bentoContainer img:nth-child(4) {
+  grid-column: span 2;
+  grid-row: span 1; /* Wide cell */
+}
+
+.bentoContainer img:nth-child(5) {
+  grid-column: span 1;
+  grid-row: span 1; /* Standard cell */
+}
+
+/* Responsive Bento Layouts */
+@media (max-width: 992px) {
+  .bentoContainer {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 250px;
+    padding: 60px 5%;
+  }
+  
+  .bentoContainer img:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  
+  .bentoContainer img:nth-child(2),
+  .bentoContainer img:nth-child(3),
+  .bentoContainer img:nth-child(4),
+  .bentoContainer img:nth-child(5) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .bentoContainer {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 250px;
+    padding: 40px 5%;
+  }
+  
+  .bentoContainer img:nth-child(1),
+  .bentoContainer img:nth-child(2),
+  .bentoContainer img:nth-child(3),
+  .bentoContainer img:nth-child(4),
+  .bentoContainer img:nth-child(5) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+/* =========================================
+   Bento Lightbox / Preview Modal
+   ========================================= */
+.bento-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: overlayFadeIn 0.25s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.bento-modal {
+  position: relative;
+  background: rgba(4, 57, 39, 0.85);
+  border: 1px solid rgba(228, 179, 99, 0.4);
+  border-radius: 24px;
+  padding: 24px;
+  max-width: 80vw;
+  max-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(228, 179, 99, 0.15);
+  animation: modalPopIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.bento-modal-img {
+  max-width: 70vw;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+}
+
+.bento-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: rgba(228, 179, 99, 0.15);
+  border: 1px solid rgba(228, 179, 99, 0.4);
+  color: #E4B363;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+  line-height: 1;
+}
+
+.bento-modal-close:hover {
+  background: rgba(228, 179, 99, 0.35);
+  transform: scale(1.1);
+}
+
+/* =========================================
+   FAQ Section
+   ========================================= */
+.faqContainer {
+  background-color: #021f14;
+  padding: 80px 5%;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.faq-title {
+  font-family: 'LeagueGothic', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: normal;
+  color: #E4B363;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.faq-list {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(228, 179, 99, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: rgba(228, 179, 99, 0.5);
+  box-shadow: 0 6px 24px rgba(228, 179, 99, 0.1);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.faq-bullet {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.faq-question span {
+  flex: 1;
+}
+
+.faq-chevron {
+  color: #E4B363;
+  font-size: 20px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.faq-answer {
+  overflow: hidden;
+  padding: 0 24px 0 66px; /* indent to align with text past bullet */
+}
+
+.faq-answer p {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.7);
+  padding-bottom: 22px;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .faq-answer {
+    padding: 0 18px 0 18px;
+  }
+
+  .faq-question {
+    padding: 18px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   Contact Form Section
+   ========================================= */
+.form-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* UnicornScene wrapper fills the whole section */
+.form-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.form-bg > * {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: none !important;
+}
+
+/* Ensure every nested child of the bg (canvas, iframe, div) is also non-interactive */
+.form-bg * {
+  pointer-events: none !important;
+}
+
+/* Glass card sits on top */
+.form-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 10, 15, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 48px 44px 44px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.form-heading {
+  font-family: 'LeagueGothic', sans-serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: normal;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 0 0 32px;
+}
+
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  width: 100%;
+}
+
+.form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(228, 179, 99, 0.25);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #f0ede6;
+  caret-color: #E4B363;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.form-input::placeholder {
+  color: rgba(240, 237, 230, 0.4);
+}
+
+.form-input:focus {
+  border-color: rgba(228, 179, 99, 0.65);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+              0 0 0 3px rgba(228, 179, 99, 0.15),
+              0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+/* ── Autofill override (browser ignores background-color on autofill) ── */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f0ede6;
+  /* fake a dark glass bg via inset shadow — the only reliable trick */
+  box-shadow: inset 0 0 0 1000px rgba(20, 20, 30, 0.75),
+              inset 0 1px 0 rgba(255, 255, 255, 0.12),
+              0 2px 8px rgba(0, 0, 0, 0.25);
+  border-color: rgba(228, 179, 99, 0.25);
+  caret-color: #E4B363;
+  transition: background-color 9999s ease-in-out 0s; /* delay autofill bg reset */
+}
+
+.form-submit {
+  margin-top: 6px;
+  align-self: center;
+  background: #6c2edb;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 38px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 20px rgba(108, 46, 219, 0.45);
+}
+
+.form-submit:hover:not(:disabled) {
+  background: #7c3fee;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(108, 46, 219, 0.6);
+}
+
+.form-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.form-submit--sending {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.form-feedback {
+  text-align: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  margin: 4px 0 0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.form-feedback--success {
+  color: #6ee7b7;
+  background: rgba(110, 231, 183, 0.1);
+  border: 1px solid rgba(110, 231, 183, 0.25);
+}
+
+.form-feedback--error {
+  color: #fca5a5;
+  background: rgba(252, 165, 165, 0.1);
+  border: 1px solid rgba(252, 165, 165, 0.25);
+}
+
+@media (max-width: 540px) {
+  .form-card {
+    padding: 36px 24px 32px;
+    border-radius: 20px;
+    margin: 0 16px;
+  }
 }

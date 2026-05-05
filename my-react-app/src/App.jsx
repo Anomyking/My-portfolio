@@ -2,8 +2,11 @@ import { useState, useEffect } from "react";
 import Hero from "./assets/hero";
 import TxtFlow from "./assets/txtflow";
 import AboutMe from "./assets/aboutMe";
-import Sample from "./assets/sample";
+import Work from "./assets/Work";
 import LoadingScreen from "./assets/loadingScreen";
+import Bento from "./assets/Bento";
+import Faq from "./assets/faq";
+import ContactForm from "./assets/form";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -23,7 +26,10 @@ function App() {
       <Hero></Hero>
       <TxtFlow></TxtFlow>
       <AboutMe></AboutMe>
-      <Sample></Sample>
+      <Work></Work>
+      <Bento></Bento>
+      <Faq></Faq>
+      <ContactForm></ContactForm>
     </>
   );
 }
