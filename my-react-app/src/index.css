@@ -3,7 +3,7 @@
   margin: 0;
 }
 @font-face {
-  src: url(fonts/LeagueGothic-Regular-VariableFont_wdth.ttf);
+  src: url('/fonts/LeagueGothic-Regular-VariableFont_wdth.ttf') format('truetype');
   font-family: 'LeagueGothic';
 }
 
